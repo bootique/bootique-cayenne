@@ -18,6 +18,7 @@
  */
 package io.bootique.cayenne.v50;
 
+import io.bootique.BQCoreModule;
 import io.bootique.BQModule;
 import io.bootique.junit.BQTest;
 import io.bootique.junit.BQTestFactory;
@@ -50,6 +51,7 @@ public class DataChannelSyncFilterIT {
 
         return testFactory.app("--config=classpath:genericconfig.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .module(filtersModule)
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);

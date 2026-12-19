@@ -19,6 +19,7 @@
 
 package io.bootique.cayenne.v50.jcache;
 
+import io.bootique.BQCoreModule;
 import io.bootique.BQRuntime;
 import io.bootique.Bootique;
 import io.bootique.cayenne.v50.jcache.persistent.Table1;
@@ -52,6 +53,7 @@ public class CayenneJCacheModuleIT {
     @BQApp(skipRun = true)
     static final BQRuntime runtime = Bootique.app("-c", "classpath:bq1.yml")
             .autoLoadModules()
+            .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
             .module(db.moduleWithTestDataSource("db"))
             .module(cayenne.moduleWithTestHooks())
             .createRuntime();

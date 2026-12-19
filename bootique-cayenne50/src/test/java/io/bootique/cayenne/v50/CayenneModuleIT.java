@@ -19,6 +19,7 @@
 
 package io.bootique.cayenne.v50;
 
+import io.bootique.BQCoreModule;
 import io.bootique.BQModule;
 import io.bootique.BQRuntime;
 import io.bootique.di.DIRuntimeException;
@@ -49,6 +50,7 @@ public class CayenneModuleIT {
 
         CayenneRuntime runtime = testFactory.app("-c", "classpath:noconfig.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 
@@ -64,6 +66,7 @@ public class CayenneModuleIT {
 
         CayenneRuntime runtime = testFactory.app("-c", "classpath:noconfig-named.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 
@@ -76,6 +79,7 @@ public class CayenneModuleIT {
     public void fullConfig() {
         CayenneRuntime runtime = testFactory.app("-c", "classpath:fullconfig.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 
@@ -95,6 +99,7 @@ public class CayenneModuleIT {
 
         CayenneRuntime runtime = testFactory.app("-c", "classpath:noconfig.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .module(cayenneProjectModule)
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
@@ -111,6 +116,7 @@ public class CayenneModuleIT {
     public void twoConfigs() {
         CayenneRuntime runtime = testFactory.app("-c", "classpath:twoconfigs.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 
@@ -127,6 +133,7 @@ public class CayenneModuleIT {
 
         CayenneRuntime runtime = testFactory.app("-c", "classpath:config_explicit_maps.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 
@@ -144,6 +151,7 @@ public class CayenneModuleIT {
 
         CayenneRuntime runtime = testFactory.app("-c", "classpath:config_explicit_maps_2.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 
@@ -161,6 +169,7 @@ public class CayenneModuleIT {
 
         CayenneRuntime runtime = testFactory.app("-c", "classpath:noconfig.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 
@@ -180,6 +189,7 @@ public class CayenneModuleIT {
         // and only fail if and when it attempts to access a DataSource
         CayenneRuntime runtime = testFactory.app("-c", "classpath:nodatasource.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 
@@ -199,6 +209,7 @@ public class CayenneModuleIT {
         // but the stack still starts, failing only when a DataSource is actually needed
         CayenneRuntime runtime = testFactory.app("-c", "classpath:noconfig_2ds.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 
@@ -213,6 +224,7 @@ public class CayenneModuleIT {
         // DataSources are resolved when CayenneRuntime is created, so an unmatched name fails right away
         BQRuntime app = testFactory.app("-c", "classpath:noconfig_2ds_unmatched.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime();
 
         DIRuntimeException e = assertThrows(DIRuntimeException.class, () -> app.getInstance(CayenneRuntime.class));
@@ -235,6 +247,7 @@ public class CayenneModuleIT {
 
         CayenneRuntime runtime = testFactory.app("-c", "classpath:fullconfig.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .module(bqModule)
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
@@ -249,6 +262,7 @@ public class CayenneModuleIT {
 
         CayenneRuntime runtime = testFactory.app("-c", "classpath:noconfig.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .module(cayenneProjectModule)
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
@@ -266,6 +280,7 @@ public class CayenneModuleIT {
         CayenneRuntime runtime = testFactory
                 .app("--config=classpath:ConfigMaps_Plus_AddProject_DataSourceAssignment.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .module(b -> CayenneModule.extend(b).addLocation("classpath:cayenne-project1.xml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
@@ -291,6 +306,7 @@ public class CayenneModuleIT {
 
         CayenneRuntime runtime = testFactory.app("-c", "classpath:config_mapDatasources.yml")
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .createRuntime()
                 .getInstance(CayenneRuntime.class);
 

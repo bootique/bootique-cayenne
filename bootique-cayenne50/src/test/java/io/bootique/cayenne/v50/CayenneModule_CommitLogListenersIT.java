@@ -19,6 +19,7 @@
 
 package io.bootique.cayenne.v50;
 
+import io.bootique.BQCoreModule;
 import io.bootique.BQRuntime;
 import io.bootique.Bootique;
 import io.bootique.junit.BQApp;
@@ -41,6 +42,7 @@ public class CayenneModule_CommitLogListenersIT {
     final BQRuntime app = Bootique
             .app("--config=classpath:genericconfig.yml")
             .autoLoadModules()
+            .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
             .module(b -> CayenneModule.extend(b)
                     .addCommitLogListener(new L1(), true)
                     .addCommitLogListener(L2.class, false))

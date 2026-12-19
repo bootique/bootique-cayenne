@@ -18,6 +18,7 @@
  */
 package io.bootique.cayenne.v50;
 
+import io.bootique.BQCoreModule;
 import io.bootique.BQRuntime;
 import io.bootique.BQModule;
 import io.bootique.junit.BQTest;
@@ -45,6 +46,7 @@ public class CayenneStartupListenerIT {
 
         return testFactory.app()
                 .autoLoadModules()
+                .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
                 .module(callbacksModule)
                 .createRuntime();
     }

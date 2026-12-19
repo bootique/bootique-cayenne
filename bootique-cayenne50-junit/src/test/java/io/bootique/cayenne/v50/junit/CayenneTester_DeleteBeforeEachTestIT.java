@@ -19,6 +19,7 @@
 
 package io.bootique.cayenne.v50.junit;
 
+import io.bootique.BQCoreModule;
 import io.bootique.BQRuntime;
 import io.bootique.Bootique;
 import io.bootique.cayenne.v50.junit.persistence.Table1;
@@ -50,6 +51,7 @@ public class CayenneTester_DeleteBeforeEachTestIT {
     static final BQRuntime app = Bootique
             .app("-c", "classpath:config2.yml")
             .autoLoadModules()
+            .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
             .module(db.moduleWithTestDataSource("db"))
             .module(cayenne.moduleWithTestHooks())
             .createRuntime();

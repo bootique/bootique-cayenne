@@ -49,6 +49,7 @@ public class CayenneTester_RunAppIT {
     static final BQRuntime app = Bootique
             .app("-c", "classpath:config2.yml")
             .autoLoadModules()
+            .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
             .module(b -> BQCoreModule.extend(b).setDefaultCommand(CayenneTester_RunAppIT::triggerCayenneInit))
             .module(db.moduleWithTestDataSource("db"))
             .module(cayenne.moduleWithTestHooks())

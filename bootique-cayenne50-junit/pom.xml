@@ -56,8 +56,8 @@
 
         <!-- Unit test dependencies -->
         <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId>
+            <groupId>io.bootique.logback</groupId>
+            <artifactId>bootique-logback</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

@@ -18,6 +18,7 @@
  */
 package io.bootique.cayenne.v50.junit;
 
+import io.bootique.BQCoreModule;
 import io.bootique.BQRuntime;
 import io.bootique.cayenne.v50.junit.CayenneTester;
 import io.bootique.di.DIRuntimeException;
@@ -41,7 +42,7 @@ public class CayenneTester_ModuleWithTestHooksIT {
     @DisplayName("Tester should work with BQTestFactory-produced runtimes")
     public void withBQTestFactory() {
         CayenneTester tester = CayenneTester.create();
-        BQRuntime runtime = testFactory.app().autoLoadModules().module(tester.moduleWithTestHooks()).createRuntime();
+        BQRuntime runtime = testFactory.app().autoLoadModules().module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml")).module(tester.moduleWithTestHooks()).createRuntime();
         CayenneRuntime cayenneRuntime = runtime.getInstance(CayenneRuntime.class);
         assertSame(cayenneRuntime, tester.getRuntime());
     }
@@ -50,9 +51,9 @@ public class CayenneTester_ModuleWithTestHooksIT {
     @DisplayName("Reusing tester for multiple runtimes must be disallowed")
     public void disallowMultipleRuntimes() {
         CayenneTester tester = CayenneTester.create();
-        testFactory.app().autoLoadModules().module(tester.moduleWithTestHooks()).createRuntime();
+        testFactory.app().autoLoadModules().module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml")).module(tester.moduleWithTestHooks()).createRuntime();
 
         assertThrows(DIRuntimeException.class, () ->
-                testFactory.app().autoLoadModules().module(tester.moduleWithTestHooks()).createRuntime());
+                testFactory.app().autoLoadModules().module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml")).module(tester.moduleWithTestHooks()).createRuntime());
     }
 }

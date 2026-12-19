@@ -19,6 +19,7 @@
 
 package io.bootique.cayenne.v50.jcache.invalidation;
 
+import io.bootique.BQCoreModule;
 import io.bootique.BQRuntime;
 import io.bootique.Bootique;
 import io.bootique.cayenne.v50.jcache.CayenneJCacheModule;
@@ -62,6 +63,7 @@ public class CacheInvalidationIT {
     @BQApp(skipRun = true)
     static final BQRuntime runtime = Bootique.app("-c", "classpath:bq1.yml")
             .autoLoadModules()
+            .module(b -> BQCoreModule.extend(b).addConfig("classpath:test-log.yml"))
             .module(b -> CayenneJCacheModule.extend(b).addInvalidationHandler(invalidationHandler))
             .module(db.moduleWithTestDataSource("db"))
             .module(cayenne.moduleWithTestHooks())
