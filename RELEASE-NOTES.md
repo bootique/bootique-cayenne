@@ -1,5 +1,6 @@
 ## 4.0-M8
 
+* #103 Cayenne test hook to cleanup data is executed too late
 * #123 ANSI converter to color Cayenne 5.0 SQL logs
 
 ## 4.0-M7

@@ -51,6 +51,9 @@ import java.util.function.Consumer;
  * A JUnit extension that manages test schema, data and Cayenne runtime state between tests. A single CayenneTester
  * can be used with a single {@link io.bootique.BQRuntime}. If you have multiple BQRuntimes in a test, you will need to
  * declare a separate CayenneTester for each one of them.
+ * <p>
+ * Cayenne is started right before the first test method. So the schema is created and the data is cleaned up by the time
+ * the test is run, even if the test itself doesn't access Cayenne.
  *
  * @since 2.0
  */

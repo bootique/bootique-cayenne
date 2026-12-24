@@ -98,6 +98,12 @@ public class CayenneTesterLifecycleManager implements BQRuntimeListener, Cayenne
         if (isStarted()) {
             callbacks.forEach((k, v) -> beforeTestIfStarted(cayenneRuntime, k, v));
         }
+        // Start Cayenne explicitly, so that the callbacks are not executed in the middle of the test. "bqRuntime" is null
+        // if the tester is not attached to an app, or the app is created within the test method
+        else if (bqRuntime != null) {
+            // this invokes the callbacks via "onRuntimeCreated"
+            getCayenneRuntime();
+        }
     }
 
     // Called by "bootique-junit" via CayenneTester

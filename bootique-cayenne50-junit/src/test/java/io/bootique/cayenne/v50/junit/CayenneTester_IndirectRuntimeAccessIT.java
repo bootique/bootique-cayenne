@@ -58,8 +58,7 @@ public class CayenneTester_IndirectRuntimeAccessIT {
     @DisplayName("Eager init of BQRuntime must work without calling 'CayenneTester.getRuntime()'")
     public void dbAccess() {
 
-        // schema is only created after the first access to CayenneRuntime
-        app.getInstance(CayenneRuntime.class);
+        // schema is already created, as Cayenne is started before the test
         db.getTable("table1").matcher().assertNoMatches();
 
         ObjectContext context = app.getInstance(CayenneRuntime.class).newContext();
