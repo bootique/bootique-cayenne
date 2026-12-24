@@ -19,8 +19,10 @@
 
 package io.bootique.cayenne.v50;
 
+import io.bootique.BQCoreModule;
 import io.bootique.BQModule;
 import io.bootique.ModuleCrate;
+import io.bootique.cayenne.v50.log.CayenneSQLConverter;
 import io.bootique.config.ConfigurationFactory;
 import io.bootique.di.Binder;
 import io.bootique.di.Provides;
@@ -55,6 +57,9 @@ public class CayenneModule implements BQModule {
     @Override
     public void configure(Binder binder) {
         extend(binder).initAllExtensions();
+
+        // makes SQL logs readable on the console, if the logging module is configured to use ANSI converters
+        BQCoreModule.extend(binder).addANSIConverter(CayenneSQLConverter.class);
     }
 
     @Provides

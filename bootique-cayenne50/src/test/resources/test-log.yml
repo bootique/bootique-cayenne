@@ -18,4 +18,4 @@
 log:
   appenders:
     - type: console
-      logFormat: '%-5p [%d{ISO8601,UTC}] %thread %c{20}: %cayenne(%m) %n%rEx'
+      ansi: true

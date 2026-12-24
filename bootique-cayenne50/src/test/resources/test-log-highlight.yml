@@ -17,6 +17,6 @@
 # Used by CayenneSqlLogHighlightIT to capture colored SQL logs
 log:
   appenders:
-    - type: file
-      file: target/logs/cayenne-sql-highlight.log
-      logFormat: '%cayenne(%m) %n'
+    - type: console
+      logFormat: '%m%n'
+      ansi: true

@@ -1,3 +1,7 @@
+## 4.0-M8
+
+* #123 ANSI converter to color Cayenne 5.0 SQL logs
+
 ## 4.0-M7
 
 * #122 Upgrade to Cayenne 5.0-RC1
